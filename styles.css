@@ -835,3 +835,67 @@ footer {
 .pilot-grid.group .pilot img {
   aspect-ratio: 16 / 9;
 }
+
+/* ===== Navbar dropdowns ===== */
+.nav-item {
+  position: relative;
+  display: inline-block;
+}
+
+.caret {
+  display: inline-block;
+  font-size: 0.7em;
+  transition: transform 0.25s;
+}
+
+.nav-item:hover .caret {
+  transform: rotate(180deg);
+}
+
+.dropdown {
+  position: absolute;
+  top: 100%;
+  left: 28px;
+  min-width: 220px;
+  padding-top: 14px;
+  z-index: 200;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px);
+  transition: opacity 0.25s, transform 0.25s, visibility 0.25s;
+}
+
+.nav-item:hover .dropdown {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.topbar nav .dropdown a {
+  display: block;
+  margin-left: 0;
+  padding: 12px 18px;
+  background: rgba(7, 11, 18, 0.95);
+  border-left: 3px solid transparent;
+  font-size: 0.85rem;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.topbar nav .dropdown a:hover {
+  background: var(--panel);
+  border-left-color: var(--cyan);
+  color: var(--cyan);
+}
+
+.topbar nav .kaiju-menu .dropdown a:hover {
+  border-left-color: var(--red);
+  color: var(--red);
+}
+
+@media (max-width: 600px) {
+  .dropdown {
+    left: auto;
+    right: 0;
+    min-width: 180px;
+  }
+}
