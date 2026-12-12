@@ -452,6 +452,180 @@ footer {
 
   .splash span {
     font-size: 1rem;
-    text-shadow: 3px 3px 0 #5a4d00
+    text-shadow: 3px 3px 0 #5a4d00;
+  }
+}
+
+/* ===== Jaeger name tabs ===== */
+.jaeger-tabs {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px 32px;
+  margin-bottom: 30px;
+}
+
+.tab {
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  padding: 8px 4px;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+  opacity: 0.6;
+  cursor: pointer;
+  transition: color 0.3s, opacity 0.3s, border-color 0.3s, text-shadow 0.3s;
+}
+
+.tab:hover {
+  opacity: 1;
+}
+
+.tab.active {
+  color: var(--cyan);
+  opacity: 1;
+  border-bottom-color: var(--cyan);
+  text-shadow: 0 0 14px rgba(0, 212, 255, 0.8);
+}
+
+/* ===== Jaeger stack: active card on the left, the rest peek out to the right ===== */
+.jaeger-viewer {
+  position: relative;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.jaeger-stack {
+  --step: 120px;
+  position: relative;
+  display: block;
+  height: 520px;
+}
+
+.jaeger-stack .card {
+  --pos: 0;
+  position: absolute;
+  top: 0;
+  left: calc(var(--pos) * var(--step));
+  width: calc(100% - 3 * var(--step));
+  height: 100%;
+  display: flex;
+  z-index: calc(10 - var(--pos));
+  filter: brightness(calc(1 - var(--pos) * 0.2));
+  cursor: pointer;
+  transition: left 0.5s ease, filter 0.5s ease, border-color 0.5s ease;
+}
+
+.jaeger-stack .card:hover {
+  transform: none;
+}
+
+.jaeger-stack .card.active {
+  border-color: var(--cyan);
+  cursor: default;
+}
+
+.jaeger-stack .card-img {
+  width: 50%;
+  height: 100%;
+  flex-shrink: 0;
+}
+
+.jaeger-stack .card-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 36px;
+}
+
+.jaeger-stack .card-body h3 {
+  font-size: 1.8rem;
+}
+
+/* Hide the text on cards behind the front one so the peeking edges stay clean */
+.jaeger-stack .card-body > * {
+  transition: opacity 0.4s;
+}
+
+.jaeger-stack .card:not(.active) .card-body > * {
+  opacity: 0;
+}
+
+/* ===== Arrows ===== */
+.arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 20;
+  background: rgba(0, 0, 0, 0.5);
+  color: #fff;
+  border: 1px solid rgba(0, 212, 255, 0.3);
+  font-size: 2rem;
+  padding: 12px 18px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.arrow:hover {
+  background: var(--orange);
+}
+
+.arrow-prev { left: -70px; }
+.arrow-next { right: -70px; }
+
+/* ===== Kaiju version: red instead of cyan ===== */
+.kaiju-section .tab.active {
+  color: var(--red);
+  border-bottom-color: var(--red);
+  text-shadow: 0 0 14px rgba(215, 38, 61, 0.8);
+}
+
+.kaiju-section .jaeger-stack .card.active {
+  border-color: var(--red);
+}
+
+.kaiju-section .arrow {
+  border-color: rgba(215, 38, 61, 0.4);
+}
+
+.kaiju-section .arrow:hover {
+  background: var(--red);
+}
+
+/* ===== Smaller screens ===== */
+@media (max-width: 1150px) {
+  .arrow-prev { left: 0; }
+  .arrow-next { right: 0; }
+}
+
+@media (max-width: 800px) {
+  .jaeger-stack {
+    --step: 24px;
+    height: 580px;
+  }
+
+  .jaeger-stack .card {
+    flex-direction: column;
+  }
+
+  .jaeger-stack .card-img {
+    width: 100%;
+    height: 45%;
+  }
+
+  .jaeger-stack .card-body {
+    padding: 22px;
+  }
+
+  .jaeger-tabs {
+    gap: 6px 16px;
+  }
+
+  .tab {
+    font-size: 0.75rem;
   }
 }
