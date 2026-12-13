@@ -1,74 +1,28 @@
-### Hi! Welcome to your VS Code Space!
+# PPDC Archive
 
-You can use this just like VS Code on your own computer. Your space is a full Linux machine (Ubuntu) that's yours alone, and you have admin access, so you can install whatever you need with `sudo`.
+This is a Pacific Rim themed website I built by laying foundations with AI, then using my awesome skills to make the website awesome.
 
-#### Good to know
+## What's on it
 
-- **Your space stops by itself after 3 hours.** Everything is saved when it stops: your files, the tools you install and your settings. Start it again from the dashboard and you're right back where you left off.
-- **Only one space can run at a time.** Stop this one before starting another.
-- **Previewing a website you're building:** run it, then open `/proxy/<port>/` on this space's address, for example `/proxy/3000/` for something running on port 3000.
+- A home page with a big title, splash text that changes every few seconds, and hazard stripes because why not
+- A Jaeger roster and a kaiju section where the cards are stacked on top of each other which you can flip through them with the arrows or by clicking the names above
+- An info page for every Jaeger and kaiju, with their stats, combat rating bars that fill up when you scroll to them, weapons, pilots and battle history
+- Dropdown menus in the navbar so you can jump straight to any page
 
-#### Hackatime
+## How I made it
 
-If you added your Hackatime API key in Settings before creating this space, Hackatime is already set up and tracking your time, under this space's name. If you added it later, install the "WakaTime" extension and paste your key when it asks.
+I first gave AI a prompt telling to build a basic but cool website themed around the movie. Then I made some minor tweakes which consist of changing the text of the about section, tweaking the colors to fit the palette of the movie better, adding a divider to the bottom of the page seperating kaiju and about sections, changing out the title text to a png and adding a tab icon.
 
-#### Already installed
+Then I added 3 features: first one added info pages of each jaeger/kaiju which show deeper info about them and link their wiki pages, improved the navbar to now link the user to the specific pages in the given context and polished the cards of jaegers and kaiju to be switchable with arrows and made them look cool. 
 
-##### General
-```
-git
-github-cli (gh)
-curl
-wget
-nano
-vim
-zip
-unzip
-jq
-tree
-tmux
-less
-ripgrep (rg)
-rsync
-```
+## What I learned
 
-##### Python
-```
-python3
-pip
-uv
-```
+- Not much tbh because I already knew quite a bit about websites, but first time using github pages so that was cool
 
-##### JavaScript
-```
-node
-npm
-pnpm
-bun
-```
+## Running it
 
-##### Database
-```
-sqlite3
-```
+Github Pages.
 
-#### Installing more
+## Credits
 
-Use `apt` for anything else. Some common ones:
-
-| What | Command |
-|---|---|
-| C/C++ compilers and `make` (many npm and pip packages need these) | `sudo apt install -y build-essential cmake pkg-config` |
-| Java | `sudo apt install -y openjdk-21-jdk` |
-| Go | `sudo apt install -y golang` |
-| Rust | `curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs \| sh` |
-| PHP | `sudo apt install -y php-cli` |
-| Ruby | `sudo apt install -y ruby-full` |
-| Yarn | `npm install -g yarn` |
-| PostgreSQL, MySQL and Redis clients | `sudo apt install -y postgresql-client mysql-client redis-tools` |
-| ffmpeg and ImageMagick | `sudo apt install -y ffmpeg imagemagick` |
-| htop | `sudo apt install -y htop` |
-
-Run `sudo apt update` first if a package isn't found.
-
-If something you need won't install, or isn't working, ask in #spaces on Slack!
+This is a fan project and isn't affiliated with the film or its creators. Pacific Rim, the PPDC logo, and all Jaeger and kaiju names belong to their owners. Stats and quotes come from the [Pacific Rim Wiki](https://pacificrim.fandom.com/) (CC BY-SA), and the images belong to their original creators.
